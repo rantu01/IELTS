@@ -431,7 +431,7 @@ export default function ExamPage({ params }) {
           </div>
         </div>
 
-        <div className="flex-1 lg:w-[35%] xl:w-[30%] flex flex-col min-w-0">
+        <div className="flex-1 lg:w-[35%] xl:w-[30%] flex flex-col min-w-0 md:block hidden">
           <div className="hidden lg:block bg-gray-50 border-b border-gray-200 px-5 py-3">
             <h3 className="text-sm font-semibold text-gray-700">Question Progress</h3>
           </div>
@@ -508,6 +508,85 @@ export default function ExamPage({ params }) {
           </div>
         </div>
       </div>
+
+      {/* Mobile question palette toggle */}
+      <button
+        onClick={() => setPaletteOpen(true)}
+        className="lg:hidden fixed right-3 bottom-20 z-30 w-10 h-10 bg-blue-600 text-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-700 transition-colors"
+        aria-label="Show all questions"
+      >
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h8m-8 6h16" />
+        </svg>
+      </button>
+
+      {/* Mobile question palette overlay */}
+      {paletteOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div className="absolute inset-0 bg-black/30" onClick={() => setPaletteOpen(false)} />
+          <div className="absolute bottom-0 left-0 right-0 bg-white rounded-t-2xl shadow-xl max-h-[60vh] overflow-y-auto p-5">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-sm font-semibold text-gray-900">All Questions</h3>
+              <button onClick={() => setPaletteOpen(false)} className="p-1 rounded-lg hover:bg-gray-100 text-gray-400">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-1.5 mb-3">
+              {allParts.map(part => (
+                <div key={part.id || part.number} className="w-full mb-2">
+                  <span className="text-xs font-medium text-gray-500 mb-1.5 block">Part {part.number}</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {part.questions.map(q => {
+                      const isAnswered = answers[q.id] !== undefined && answers[q.id] !== '';
+                      const isVisited = visitedQuestions.has(q.id);
+                      const isActive = q.id === currentQuestions[currentQuestionIndex]?.id;
+                      return (
+                        <button
+                          key={q.id}
+                          onClick={() => {
+                            handlePartChange(part.number);
+                            const idx = part.questions.findIndex(pq => pq.id === q.id);
+                            if (idx !== -1) handleQuestionClick(idx);
+                            setPaletteOpen(false);
+                          }}
+                          className={`w-9 h-9 rounded-lg text-xs font-medium border transition-all flex items-center justify-center ${
+                            isActive
+                              ? 'ring-2 ring-blue-400 ring-offset-1 border-blue-400 bg-blue-50 text-blue-700'
+                              : isAnswered
+                              ? 'bg-emerald-500 text-white border-emerald-500'
+                              : isVisited
+                              ? 'bg-blue-50 text-blue-700 border-blue-300'
+                              : 'bg-white text-gray-500 border-gray-200 hover:border-gray-400'
+                          }`}
+                        >
+                          {q.number}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="flex items-center gap-3 text-xs text-gray-500 mb-4">
+              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded bg-emerald-500" /> Answered</span>
+              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded bg-blue-100 border border-blue-300" /> Visited</span>
+              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded bg-white border border-gray-200" /> Unseen</span>
+            </div>
+            <div className="flex gap-2">
+              {!isLocked && (
+                <button
+                  onClick={() => { setPaletteOpen(false); setShowSubmitModal(true); }}
+                  className="flex-1 px-4 py-2.5 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors"
+                >
+                  Submit Test
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       <ExamBottomNav
         parts={allParts}

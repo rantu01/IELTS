@@ -4,7 +4,7 @@ export default function LeftPanel({ part, testType }) {
   if (!part) return null;
 
   return (
-    <div className="h-full overflow-y-auto p-6 lg:p-8">
+    <div>
       {testType === 'listening' && (
         <div className="space-y-6">
           <div className="bg-white rounded-xl border border-gray-200 p-5">

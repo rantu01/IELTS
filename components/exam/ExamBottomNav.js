@@ -38,34 +38,34 @@ export default function ExamBottomNav({
           <button
             key={p.id || p.number}
             onClick={() => !isLocked && onPartChange(p.number)}
-            className={`relative px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
+            className={`relative px-3 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-sm font-medium transition-colors whitespace-nowrap ${
               currentPart === p.number
                 ? 'text-blue-600 border-b-2 border-blue-600'
                 : 'text-gray-500 hover:text-gray-700 border-b-2 border-transparent'
             } ${isLocked ? 'cursor-not-allowed opacity-60' : ''}`}
           >
-            Part {p.number}
+            P{p.number}
           </button>
         ))}
       </div>
 
-      <div className="flex items-center justify-between px-3 sm:px-4 py-2">
-        <div className="hidden sm:flex items-center gap-3 text-xs text-gray-500">
+      <div className="flex items-center justify-between px-2 sm:px-4 py-1.5 sm:py-2">
+        <div className="hidden sm:flex items-center gap-2 lg:gap-3 text-[11px] lg:text-xs text-gray-500 overflow-x-auto scrollbar-hide">
           {parts?.map(p => {
             const answered = (p.questions || []).filter(
               q => answers[q.id] !== undefined && answers[q.id] !== ''
             ).length;
             const total = p.questions?.length || 0;
             return (
-              <div key={p.id || p.number} className="flex items-center gap-1">
+              <div key={p.id || p.number} className="flex items-center gap-1 whitespace-nowrap">
                 <span className="font-medium text-gray-700">Part {p.number}</span>
-                <span>({answered} of {total})</span>
+                <span className="hidden lg:inline">({answered} of {total})</span>
               </div>
             );
           })}
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide flex-1 mx-2 sm:mx-0 sm:flex-none sm:justify-center">
           {questions?.map((q, idx) => {
             const state = getState(q.id);
             const isActive = idx === currentQuestionIndex;
@@ -73,7 +73,7 @@ export default function ExamBottomNav({
               <button
                 key={q.id}
                 onClick={() => !isLocked && onQuestionClick(idx)}
-                className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-medium border transition-all flex items-center justify-center ${
+                className={`w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 rounded-lg text-[10px] sm:text-xs font-medium border transition-all flex items-center justify-center shrink-0 ${
                   stateStyles[state]
                 } ${isActive ? 'ring-2 ring-blue-400 ring-offset-1 scale-110' : ''} ${isLocked ? 'cursor-not-allowed' : ''}`}
                 title={`Question ${q.number}`}
@@ -84,24 +84,24 @@ export default function ExamBottomNav({
           })}
         </div>
 
-        <div className="flex items-center gap-1.5 ml-2 sm:ml-3">
+        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
           <button
             onClick={onPrev}
             disabled={!hasPrev || isLocked}
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-gray-900 text-white flex items-center justify-center hover:bg-gray-800 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+            className="w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9 rounded-lg bg-gray-900 text-white flex items-center justify-center hover:bg-gray-800 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
             aria-label="Previous question"
           >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
           <button
             onClick={onNext}
             disabled={!hasNext || isLocked}
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-gray-900 text-white flex items-center justify-center hover:bg-gray-800 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+            className="w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9 rounded-lg bg-gray-900 text-white flex items-center justify-center hover:bg-gray-800 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
             aria-label="Next question"
           >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </button>
